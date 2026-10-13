@@ -21,7 +21,10 @@
     "knock:push-workflows": "tsx scripts/push-knock-workflows.ts",
     "seed-wayfinder-issues": "bash scripts/seed-wayfinder-issues.sh",
     "db:migrate": "drizzle-kit migrate",
-    "loc": "git ls-files | grep -vE '(lock|.db|_snapshot.json)' | xargs wc -l"
+    "loc": "git ls-files | grep -vE '(lock|.db|_snapshot.json)' | xargs wc -l",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^18.0.1",
@@ -61,6 +64,8 @@
     "@types/youtube": "^0.1.2",
     "ai-hero-cli": "0.13.0",
     "drizzle-kit": "^0.31.4",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.0",
     "prettier": "^3.8.1",
     "shadcn": "^3.8.4",
     "tailwindcss": "^4.1.13",
@@ -81,5 +86,11 @@
   },
   "overrides": {
     "dompurify": "3.4.17"
+  },
+  "lint-staged": {
+    "*": [
+      "prettier --check --ignore-unknown",
+      "node scripts/check-file-tokens.js"
+    ]
   }
 }
